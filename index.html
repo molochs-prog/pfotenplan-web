@@ -105,6 +105,8 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .wl .small{font-size:14px}
 .hero .wl input{background:#fff;color:#2a2140}
 .hero .wl{margin-top:24px}
+.wl .msg{font-weight:800;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:#e6f7e9;color:#1f3d25}
+.wl .msg.err{background:#ffe1e1;color:#5a1c1c}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 footer{background:var(--deep);color:#f1ecff}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
@@ -128,7 +130,7 @@ footer small{color:#c4bbe0;font-size:14px}
   <div>
     <h1>Der Alltag mit deinem kranken Hund, gemeinsam im Griff.</h1>
     <p class="lead">Pfotenplan ist das Tagebuch für Hunde mit EPI und anderen chronischen Erkrankungen. Futter, Enzyme, Verdauung, Gassi und Blutwerte an einem Ort, und die ganze Familie trägt mit ein.</p>
-    <form class="wl wltop" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==" target="_blank">
+    <form class="wl wltop" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
       <label for="wl-mail-top">Sag mir Bescheid, sobald die App da ist:</label>
       <div class="wlrow"><input id="wl-mail-top" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
@@ -189,7 +191,7 @@ footer small{color:#c4bbe0;font-size:14px}
     <div>
       <h2>Bald für iPhone und iPad.</h2>
       <p style="margin-top:14px">Pfotenplan wird gerade mit echten Familien getestet. Android folgt später.</p>
-      <form class="wl" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==" target="_blank">
+      <form class="wl" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
         <label for="wl-mail">Sag mir Bescheid, wenn die App da ist:</label>
         <div class="wlrow"><input id="wl-mail" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
         <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
@@ -234,6 +236,20 @@ document.getElementById('feats').innerHTML=feats.map(([c,t,d,b])=>{const pdf=b.e
 
 const who=[["#b8dcff","A","Anna","Frühstück + Enzym","07:30"],["#bfe8cf","B","Ben","Gassi 2,6 km","09:10"],["#ffc2d9","L","Lea","Gewogen 18,1 kg","12:30"],["#ffe680","M","Max","Abendessen steht noch aus","18:00"]];
 document.getElementById('who').innerHTML=who.map(([c,i,n,a,z])=>`<div class="row"><span class="dot" style="background:${c}">${i}</span><span>${a}<br><small>${n}</small></span><small>${z}</small></div>`).join('')+'<p class="note" style="text-align:left">Beispielwerte</p>';
+document.querySelectorAll('form.wl').forEach(f=>{
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=f.querySelector('button'),old=btn.textContent;btn.disabled=true;btn.textContent='Einen Moment …';
+  let m=f.querySelector('.msg');if(!m){m=document.createElement('p');m.className='msg';m.setAttribute('role','status');f.querySelector('.wlrow').after(m);}
+  m.className='msg';m.hidden=true;
+  const data=new FormData(f);let ok=false,text='';
+  try{const r=await fetch(f.action+'?isAjax=1',{method:'POST',body:data});const j=await r.json();ok=!!j.success;text=j.message||'';}
+  catch(_){try{await fetch(f.action,{method:'POST',body:data,mode:'no-cors'});ok=true;}catch(__){}}
+  if(ok){m.textContent='Fast geschafft! Bitte schau in dein Postfach und bestätige deine Anmeldung über den Link in der E-Mail.';f.querySelector('input[type=email]').value='';}
+  else{m.className='msg err';m.textContent=text&&!/geschafft/i.test(text)?text:'Das hat leider nicht geklappt. Bitte prüfe die Adresse oder versuch es später noch einmal.';}
+  m.hidden=false;btn.disabled=false;btn.textContent=old;
+ });
+});
 }
 </script>
 </body>
