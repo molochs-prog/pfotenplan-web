@@ -135,7 +135,7 @@ footer small{color:#c4bbe0;font-size:14px}
       <div class="wlrow"><input id="wl-mail-top" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
-      <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink. Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
+      <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
     </form>
     <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>Daten in Frankfurt</span><span>Alles geht auch ohne KI</span></div>
     <a class="meet" href="#geschichte" style="color:inherit;text-decoration:none"><span>Das ist Sunny. Für ihn ist Pfotenplan entstanden.<br><u>Unsere Geschichte</u></span></a>
@@ -196,7 +196,7 @@ footer small{color:#c4bbe0;font-size:14px}
         <div class="wlrow"><input id="wl-mail" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
         <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
         <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
-        <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink. Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
+        <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
       </form>
       <p style="margin-top:14px">Fragen, Wünsche oder Lust zum Mittesten? Schreibt uns an <a href="mailto:hallo@pfotenplan-app.de" style="color:inherit">hallo@pfotenplan-app.de</a>.</p>
     </div>
@@ -245,7 +245,7 @@ document.querySelectorAll('form.wl').forEach(f=>{
   const data=new FormData(f);let ok=false,text='';
   try{const r=await fetch(f.action+'?isAjax=1',{method:'POST',body:data});const j=await r.json();ok=!!j.success;text=j.message||'';}
   catch(_){try{await fetch(f.action,{method:'POST',body:data,mode:'no-cors'});ok=true;}catch(__){}}
-  if(ok){m.textContent='Fast geschafft! Bitte schau in dein Postfach und bestätige deine Anmeldung über den Link in der E-Mail.';f.querySelector('input[type=email]').value='';}
+  if(ok){m.textContent='Fast geschafft! Bitte schau in dein Postfach und bestätige deine Anmeldung über den Link in der E-Mail. Falls keine Mail kommt, schau bitte auch im Spam-Ordner nach.';f.querySelector('input[type=email]').value='';}
   else{m.className='msg err';m.textContent=text&&!/geschafft/i.test(text)?text:'Das hat leider nicht geklappt. Bitte prüfe die Adresse oder versuch es später noch einmal.';}
   m.hidden=false;btn.disabled=false;btn.textContent=old;
  });
