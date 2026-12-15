@@ -252,14 +252,5 @@ document.querySelectorAll('form.wl').forEach(f=>{
 });
 }
 </script>
-<script>
-document.querySelectorAll('form.wl').forEach(f=>f.addEventListener('submit',e=>{
-  e.preventDefault();
-  const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Einen Moment …';
-  fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))})
-    .then(()=>{f.innerHTML='<p style="font-weight:800;font-size:18px;margin:0">Fast geschafft! 🐾</p><p style="margin:0">Wir haben dir eine E-Mail geschickt. Bitte klicke auf den Link darin, dann bist du auf der Warteliste. Schau zur Not auch im Spam-Ordner nach.</p>'})
-    .catch(()=>{f.removeAttribute('target');f.submit()});
-}));
-</script>
 </body>
 </html>
