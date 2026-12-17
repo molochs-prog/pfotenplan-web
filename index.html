@@ -114,6 +114,7 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .wl .msg{font-weight:800;padding:10px 14px;border:2px solid var(--line);border-radius:16px;background:#e6f7e9;color:#1f3d25}
 .wl .msg.err{background:#ffe1e1;color:#5a1c1c}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl .cf-turnstile{margin-top:8px}
 footer{background:var(--deep);color:#f1ecff}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
 footer a{color:#f1ecff;font-weight:800}
@@ -121,6 +122,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:20px}
 footer small{color:#c4bbe0;font-size:14px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -140,6 +142,7 @@ footer small{color:#c4bbe0;font-size:14px}
     <form class="wl wltop" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
       <label for="wl-mail-top">Sag mir Bescheid, sobald die App da ist:</label>
       <div class="wlrow"><input id="wl-mail-top" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGz3LtrfC7zMWwZq" data-language="de" data-size="flexible" data-appearance="interaction-only"></div>
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
       <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
@@ -221,7 +224,8 @@ footer small{color:#c4bbe0;font-size:14px}
       <form class="wl" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
         <label for="wl-mail">Sag mir Bescheid, wenn die App da ist:</label>
         <div class="wlrow"><input id="wl-mail" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
-        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGz3LtrfC7zMWwZq" data-language="de" data-size="flexible" data-appearance="interaction-only"></div>
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
         <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
         <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
       </form>
@@ -270,11 +274,14 @@ document.querySelectorAll('form.wl').forEach(f=>{
   let m=f.querySelector('.msg');if(!m){m=document.createElement('p');m.className='msg';m.setAttribute('role','status');f.querySelector('.wlrow').after(m);}
   m.className='msg';m.hidden=true;
   const data=new FormData(f);let ok=false,text='';
+  const tw=f.querySelector('.cf-turnstile');
+  if(tw&&!data.get('cf-turnstile-response')){m.className='msg err';m.textContent='Einen Moment bitte, die kurze Sicherheitsprüfung läuft noch. Dann noch einmal tippen.';m.hidden=false;btn.disabled=false;btn.textContent=old;return;}
   try{const r=await fetch(f.action+'?isAjax=1',{method:'POST',body:data});const j=await r.json();ok=!!j.success;text=j.message||'';}
   catch(_){try{await fetch(f.action,{method:'POST',body:data,mode:'no-cors'});ok=true;}catch(__){}}
   if(ok){m.textContent='Fast geschafft! Bitte schau in dein Postfach und bestätige deine Anmeldung über den Link in der E-Mail. Falls keine Mail kommt, schau bitte auch im Spam-Ordner nach.';f.querySelector('input[type=email]').value='';}
   else{m.className='msg err';m.textContent=text&&!/geschafft/i.test(text)?text:'Das hat leider nicht geklappt. Bitte prüfe die Adresse oder versuch es später noch einmal.';}
   m.hidden=false;btn.disabled=false;btn.textContent=old;
+  if(tw&&window.turnstile){try{turnstile.reset(tw);}catch(_){}}
  });
 });
 }
