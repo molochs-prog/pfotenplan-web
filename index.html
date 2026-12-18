@@ -65,6 +65,13 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .shotphone img{width:100%;height:auto;display:block;border-radius:36px}
 .feat p{font-size:16px}
 
+/* Preis */
+.preis{background:var(--peach);border-block:2.5px solid var(--line)}
+.preis .grid{margin-top:8px}
+.preis .tile b.big{display:block;font-family:Fredoka,sans-serif;font-size:clamp(34px,5vw,48px);font-weight:600;line-height:1.1;margin:6px 0 10px}
+.preis .tile h3{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600}
+.preis ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.preis .wlhint{margin-top:20px;font-size:17px}
 /* Familie */
 .fam{background:var(--blue);border-block:2.5px solid var(--line)}
 .fam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -130,7 +137,7 @@ footer small{color:#c4bbe0;font-size:14px}
   <a class="logo" href="#top">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="32" rx="9" fill="#ffc2d9" stroke="#2a2140" stroke-width="2.5"/><rect x="2" y="5" width="36" height="9" rx="4" fill="#2a2140"/><circle cx="20" cy="27" r="5" fill="#2a2140"/><circle cx="13" cy="20" r="2.6" fill="#2a2140"/><circle cx="18" cy="18" r="2.6" fill="#2a2140"/><circle cx="23" cy="18" r="2.6" fill="#2a2140"/><circle cx="28" cy="20" r="2.6" fill="#2a2140"/></svg>
     Pfotenplan</a>
-  <ul><li><a href="#funktionen">Funktionen</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#familie">Familie</a></li><li><a href="#geschichte">Unsere Geschichte</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+  <ul><li><a href="#funktionen">Funktionen</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Preis</a></li><li><a href="#familie">Familie</a></li><li><a href="#geschichte">Unsere Geschichte</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
   <a class="pill" href="#top">Warteliste</a>
 </div></nav>
 
@@ -138,7 +145,7 @@ footer small{color:#c4bbe0;font-size:14px}
   <div>
     <h1>Der Alltag mit deinem kranken Hund, gemeinsam im Griff.</h1>
     <p class="lead">Pfotenplan ist das Tagebuch für Hunde mit EPI, einer Schwäche der Bauchspeicheldrüse, und anderen chronischen Erkrankungen. Futter, Enzyme, Verdauung, Gassi und Blutwerte an einem Ort. Die ganze Familie plant mit, und eine freiwillige KI-Hilfe nimmt euch Arbeit ab.</p>
-    <p class="abo"><b>Einmal kaufen für 11,99 €, kein Abo.</b> Alle Funktionen gehören dir. <b>Auf der Warteliste bekommst du zum Start den Einführungspreis von 8,99 €.</b> Die KI-Hilfe kannst du optional als Guthaben dazukaufen.</p>
+    <p class="abo"><b>Einmal kaufen für 11,99&nbsp;€, kein Abo.</b> Alle Funktionen gehören dir. <b>Auf der Warteliste bekommst du zum Start den Einführungspreis von 8,99&nbsp;€.</b> Die KI-Hilfe kannst du optional als Guthaben dazukaufen.</p>
     <form class="wl wltop" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
       <label for="wl-mail-top">Sag mir Bescheid, sobald die App da ist, und sichere dir den Einführungspreis:</label>
       <div class="wlrow"><input id="wl-mail-top" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
@@ -147,7 +154,7 @@ footer small{color:#c4bbe0;font-size:14px}
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
       <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
     </form>
-    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>KI-Hilfe für Fotos und Befunde</span><span>Daten in Frankfurt</span><span>Alles geht auch ohne KI</span></div>
+    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>KI-Hilfe für Fotos und Befunde</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
     <a class="meet" href="#geschichte" style="color:inherit;text-decoration:none"><span>Das ist Sunny. Für ihn ist Pfotenplan entstanden.<br><u>Unsere Geschichte</u></span></a>
   </div>
   <div>
@@ -156,6 +163,18 @@ footer small{color:#c4bbe0;font-size:14px}
     <p class="note">Das ist Sunny. Daneben ein echtes Bildschirmfoto der App mit erfundenen Beispielwerten.</p>
   </div>
 </div></header>
+
+<section class="preis band" id="preis"><div class="wrap">
+  <div class="head"><h2>Einmal kaufen. Kein Abo.</h2>
+  <p>Du bezahlst die App ein einziges Mal und sie gehört dir. Keine monatlichen Kosten, keine versteckten Gebühren, alle Funktionen sind dabei.</p></div>
+  <div class="grid">
+    <div class="tile"><h3>Die App</h3><b class="big">11,99&nbsp;€ einmalig</b>
+      <ul><li>Alle Funktionen: Futter, Enzyme, Verdauung, Gassi, Blutwerte, Bericht und mehr</li><li>Für die ganze Familie</li><li>Kein Abo, keine laufenden Kosten</li></ul></div>
+    <div class="tile"><h3>KI-Hilfe (freiwillig)</h3><b class="big">Nur wenn du willst</b>
+      <ul><li>Nur hierfür fallen Zusatzkosten an</li><li>Als Guthaben zum Nachkaufen, ebenfalls ohne Abo</li><li>Preise nennen wir zum Start</li><li>Alles andere geht auch ohne KI</li></ul></div>
+  </div>
+  <p class="wlhint"><b>Tipp:</b> Wer sich jetzt auf die <a href="#top" style="color:inherit">Warteliste</a> setzt, bekommt die App zum Start für 8,99&nbsp;€ statt 11,99&nbsp;€.</p>
+</div></section>
 
 <section class="band" id="funktionen"><div class="wrap">
   <div class="head"><h2>Alles, was der Hund braucht, auf einen Blick.</h2>
@@ -167,7 +186,7 @@ footer small{color:#c4bbe0;font-size:14px}
 <section class="ki band" id="ki"><div class="wrap">
   <div class="head"><h2>Mit KI-Hilfe schneller erledigt und besser verstanden.</h2>
   <p>Fotografieren statt abtippen, fragen statt suchen. Die KI-Hilfe ist ein freiwilliges Extra, fragt vorher um Erlaubnis und ersetzt keinen Tierarzt.</p>
-  <p><b>Die App selbst kaufst du einmal für 11,99 € und nutzt alle Funktionen ohne Abo.</b> Nur wer die KI-Hilfe möchte, kauft sie optional als Guthaben dazu, ebenfalls ohne Abo. Die Preise dafür nennen wir zum Start. Alles geht auch ohne KI.</p></div>
+  <p><b>Die App selbst kaufst du einmal für 11,99&nbsp;€ und nutzt alle Funktionen ohne Abo.</b> Nur wer die KI-Hilfe möchte, kauft sie optional als Guthaben dazu, ebenfalls ohne Abo. Die Preise dafür nennen wir zum Start. Alles geht auch ohne KI.</p></div>
   <div class="grid">
     <div class="tile"><b>Befund abfotografieren</b><p>Laborbefund als Foto oder PDF hinzufügen, die KI liest die Blutwerte aus. Ihr prüft kurz und speichert, statt jede Zahl abzutippen.</p></div>
     <div class="tile"><b>Blutwerte verstehen</b><p>Was bedeutet dieser Wert für euren Hund? Die KI erklärt ihn in einfachen Worten, passend zum Referenzbereich.</p></div>
@@ -220,8 +239,8 @@ footer small{color:#c4bbe0;font-size:14px}
     <div>
       <h2>Bald für iPhone und iPad.</h2>
       <p style="margin-top:14px">Pfotenplan wird gerade mit echten Familien getestet. Android folgt später.</p>
-      <p style="margin-top:10px"><b>Einmal kaufen für 11,99 €, kein Abo.</b> Die KI-Hilfe gibt es optional als Guthaben zum Dazukaufen.</p>
-      <p style="margin-top:10px"><b>Einführungspreis für die Warteliste: 8,99 € statt 11,99 €.</b> Trag dich ein, zum Start schicken wir dir den günstigeren Preis per E-Mail.</p>
+      <p style="margin-top:10px"><b>Einmal kaufen für 11,99&nbsp;€, kein Abo.</b> Die KI-Hilfe gibt es optional als Guthaben zum Dazukaufen.</p>
+      <p style="margin-top:10px"><b>Einführungspreis für die Warteliste: 8,99&nbsp;€ statt 11,99&nbsp;€.</b> Trag dich ein, zum Start schicken wir dir den günstigeren Preis per E-Mail.</p>
       <form class="wl" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
         <label for="wl-mail">Sag mir Bescheid, wenn die App da ist, und sichere dir den Einführungspreis:</label>
         <div class="wlrow"><input id="wl-mail" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
