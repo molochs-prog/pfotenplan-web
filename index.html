@@ -81,6 +81,14 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .ki .grid{margin-top:24px}
 .ki .tile b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;margin-bottom:6px}
 .ki .tile p{font-size:16px}
+.notfall{background:var(--pink);border-block:2.5px solid var(--line)}
+.notfall .grid{margin-top:24px}
+.notfall .tile{display:flex;flex-direction:column;gap:6px}
+.notfall .tile b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600}
+.notfall .tile p{font-size:16px}
+.notfall .tile.bald{background:transparent;border-style:dashed;box-shadow:none}
+.bald-tag{align-self:flex-start;background:var(--yel);border:2px solid var(--line);border-radius:14px;padding:2px 10px;font-size:13px;font-weight:800}
+.notfall .hint{margin-top:18px;font-size:15px}
 .who{display:flex;flex-direction:column;gap:10px}
 .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:10px 14px;box-shadow:0 4px 0 var(--line)}
 .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:Fredoka,sans-serif;font-weight:700;color:#2a2140}
@@ -137,14 +145,14 @@ footer small{color:#c4bbe0;font-size:14px}
   <a class="logo" href="#top">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="32" rx="9" fill="#ffc2d9" stroke="#2a2140" stroke-width="2.5"/><rect x="2" y="5" width="36" height="9" rx="4" fill="#2a2140"/><circle cx="20" cy="27" r="5" fill="#2a2140"/><circle cx="13" cy="20" r="2.6" fill="#2a2140"/><circle cx="18" cy="18" r="2.6" fill="#2a2140"/><circle cx="23" cy="18" r="2.6" fill="#2a2140"/><circle cx="28" cy="20" r="2.6" fill="#2a2140"/></svg>
     Pfotenplan</a>
-  <ul><li><a href="#funktionen">Funktionen</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Preis</a></li><li><a href="#familie">Familie</a></li><li><a href="#geschichte">Unsere Geschichte</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+  <ul><li><a href="#funktionen">Funktionen</a></li><li><a href="#notfall">Notfall</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Preis</a></li><li><a href="#familie">Familie</a></li><li><a href="#geschichte">Unsere Geschichte</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
   <a class="pill" href="#top">Warteliste</a>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
   <div>
     <h1>Der Alltag mit deinem kranken Hund, gemeinsam im Griff.</h1>
-    <p class="lead">Pfotenplan ist das Tagebuch für Hunde mit EPI, einer Schwäche der Bauchspeicheldrüse, und anderen chronischen Erkrankungen. Futter, Enzyme, Verdauung, Gassi und Blutwerte an einem Ort. Die ganze Familie plant mit, und eine freiwillige KI-Hilfe nimmt euch Arbeit ab.</p>
+    <p class="lead">Pfotenplan ist Tagebuch und digitale Patientenakte für Hunde mit EPI, einer Schwäche der Bauchspeicheldrüse, und anderen chronischen Erkrankungen. Futter, Enzyme, Verdauung, Gassi, Blutwerte und Notfallkarte an einem Ort, auch im Notdienst immer dabei. Die ganze Familie plant mit, und eine freiwillige KI-Hilfe nimmt euch Arbeit ab.</p>
     <p class="abo"><b>Einmal kaufen für 11,99&nbsp;€, kein Abo.</b> Alle Funktionen gehören dir. <b>Auf der Warteliste bekommst du zum Start den Einführungspreis von 8,99&nbsp;€.</b> Die KI-Hilfe kannst du optional als Guthaben dazukaufen.</p>
     <form class="wl wltop" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
       <label for="wl-mail-top">Sag mir Bescheid, sobald die App da ist, und sichere dir den Einführungspreis:</label>
@@ -154,7 +162,7 @@ footer small{color:#c4bbe0;font-size:14px}
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
       <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
     </form>
-    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>KI-Hilfe für Fotos und Befunde</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
+    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>KI-Hilfe für Fotos und Befunde</span><span>Im Notfall alles dabei</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
     <a class="meet" href="#geschichte" style="color:inherit;text-decoration:none"><span>Das ist Sunny. Für ihn ist Pfotenplan entstanden.<br><u>Unsere Geschichte</u></span></a>
   </div>
   <div>
@@ -181,6 +189,20 @@ footer small{color:#c4bbe0;font-size:14px}
   <p>Kein Zettel am Kühlschrank, kein „Hast du ihm schon die Enzyme gegeben?“ mehr. Jede Funktion ist mit wenigen Tipps erledigt.</p></div>
   <div class="grid" id="feats"></div>
   <p class="note" style="text-align:left">Alle Bildschirmfotos zeigen erfundene Beispieldaten, keine echten Familiendaten.</p>
+</div></section>
+
+<section class="notfall band" id="notfall"><div class="wrap">
+  <div class="head"><h2>Nie wieder ohne Unterlagen im Notdienst.</h2>
+  <p>Nachts in der Tierklinik, am Wochenende beim Notdienst oder in einer neuen Praxis: Dort kennt niemand euren Hund. Mit Pfotenplan habt ihr alles Wichtige auf dem Handy dabei, wie eine digitale Patientenakte für euren Hund.</p></div>
+  <div class="grid">
+    <div class="tile"><b>Notfallkarte</b><p>Diagnose, Chipnummer, Futter mit Medikamenten, euer Tierarzt und wen man anrufen soll. Einfach das Handy zeigen oder als Bild teilen.</p></div>
+    <div class="tile"><b>Blutwerte und Laborbefunde</b><p>Alle Werte mit Datum und Referenzbereich, auf Wunsch direkt aus dem Laborbefund ausgelesen. So sieht die Praxis sofort, wie sich die Werte entwickelt haben.</p></div>
+    <div class="tile"><b>Bericht der letzten Wochen</b><p>Verdauung, Gewicht, Futter und Anfälle als PDF. Ihr könnt ihn direkt an die Klinik schicken.</p></div>
+    <div class="tile"><b>Anfälle und Verlauf</b><p>Wann, wie lange, wie oft, auf Wunsch mit Video. Genau das, wonach der Notdienst fragt.</p></div>
+    <div class="tile bald"><span class="bald-tag">Kommt bald</span><b>Impfpass</b><p>Alle Impfungen als Liste, von Hand eingetragen oder einfach den Impfpass abfotografieren.</p></div>
+    <div class="tile bald"><span class="bald-tag">Kommt bald</span><b>Besuche und Befunde</b><p>Jeder Tierarztbesuch auf einem Zeitstrahl, mit eingescannten Befunden und Rechnungen.</p></div>
+  </div>
+  <p class="hint">Pfotenplan ersetzt keinen Tierarzt. Die App sorgt dafür, dass ihr alle Informationen dabeihabt, wenn es darauf ankommt.</p>
 </div></section>
 
 <section class="ki band" id="ki"><div class="wrap">
@@ -278,7 +300,7 @@ const feats=[
  ["var(--lila)","Blutwerte","Laborbefund fotografieren, die Werte werden ausgelesen und mit Referenzbereich erklärt. Eintippen geht natürlich auch.","04-blutwerte"],
  ["var(--blue)","Gassi mit GPS","Runde mit einem Tipp starten, Weg, Strecke und Wetter werden festgehalten, Ereignisse unterwegs direkt markiert.","05-gassi-karte"],
  ["var(--pink)","Tierarzt-Bericht","Die letzten Wochen auf einen Blick als PDF, zum Mitnehmen oder Verschicken an die Praxis.","06-tierarzt-bericht-pdf"],
- ["var(--card)","Notfallkarte","Die wichtigsten Angaben zu Diagnose, Medikamenten und Tierarzt, schnell zur Hand, wenn es eilig ist.","07-notfallkarte"],
+ ["var(--card)","Notfallkarte","Diagnose, Futter, Medikamente und euer Tierarzt auf einer Karte. Schnell gezeigt im Notdienst oder in der Tierklinik, wenn es eilig ist.","07-notfallkarte"],
  ["var(--blue)","Vorrat","Die App rechnet mit, wie lange Futter, Enzyme und Medikamente noch reichen, und zeigt rechtzeitig, wenn etwas knapp wird.","08-vorrat"],
  ["var(--peach)","Anfall-Protokoll","Anfälle mit Uhrzeit, Dauer und Ablauf festhalten, auf Wunsch mit kurzem Video. So seht ihr und euer Tierarzt, wie oft und wie lange sie kommen.","10-anfall-protokoll"],
  ["var(--yel)","Familie und Mitteilungen","Alle tragen mit ein und sehen sofort, was erledigt ist. Mitteilungen stellt jede Person selbst ein.","09-familie"]
