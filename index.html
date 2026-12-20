@@ -81,6 +81,14 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .ki .grid{margin-top:24px}
 .ki .tile b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;margin-bottom:6px}
 .ki .tile p{font-size:16px}
+.krank{background:var(--blue);border-block:2.5px solid var(--line)}
+.krank .grid{margin-top:24px}
+.krank .tile{display:flex;flex-direction:column;gap:6px}
+.krank .tile b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600}
+.krank .tile p{font-size:16px}
+.krank .bsp{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.krank .bsp span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.krank .hint{margin-top:18px;font-size:15px}
 .notfall{background:var(--pink);border-block:2.5px solid var(--line)}
 .notfall .grid{margin-top:24px}
 .notfall .tile{display:flex;flex-direction:column;gap:6px}
@@ -143,7 +151,7 @@ footer small{color:#c4bbe0;font-size:14px}
   <a class="logo" href="#top">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="32" rx="9" fill="#ffc2d9" stroke="#2a2140" stroke-width="2.5"/><rect x="2" y="5" width="36" height="9" rx="4" fill="#2a2140"/><circle cx="20" cy="27" r="5" fill="#2a2140"/><circle cx="13" cy="20" r="2.6" fill="#2a2140"/><circle cx="18" cy="18" r="2.6" fill="#2a2140"/><circle cx="23" cy="18" r="2.6" fill="#2a2140"/><circle cx="28" cy="20" r="2.6" fill="#2a2140"/></svg>
     Pfotenplan</a>
-  <ul><li><a href="#geschichte">Unsere Geschichte</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#notfall">Notfall</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Preis</a></li><li><a href="#familie">Familie</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+  <ul><li><a href="#geschichte">Unsere Geschichte</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#krankheiten">Nicht nur EPI</a></li><li><a href="#notfall">Notfall</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Preis</a></li><li><a href="#familie">Familie</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
   <a class="pill" href="#top">Warteliste</a>
 </div></nav>
 
@@ -160,7 +168,7 @@ footer small{color:#c4bbe0;font-size:14px}
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
       <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
     </form>
-    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>Für mehrere Hunde</span><span>KI-Hilfe für Fotos und Befunde</span><span>Im Notfall alles dabei</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
+    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>Für mehrere Hunde</span><span>Auch für Haut, Gelenke und mehr</span><span>KI-Hilfe für Fotos und Befunde</span><span>Im Notfall alles dabei</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
     <a class="meet" href="#geschichte" style="color:inherit;text-decoration:none"><span>Das ist Sunny. Für ihn ist Pfotenplan entstanden.<br><u>Unsere Geschichte</u></span></a>
   </div>
   <div>
@@ -200,6 +208,21 @@ footer small{color:#c4bbe0;font-size:14px}
   <p>Kein Zettel am Kühlschrank, kein „Hast du ihm schon die Enzyme gegeben?“ mehr. Jede Funktion ist mit wenigen Tipps erledigt.</p></div>
   <div class="grid" id="feats"></div>
   <p class="note" style="text-align:left">Alle Bildschirmfotos zeigen erfundene Beispieldaten, keine echten Familiendaten.</p>
+</div></section>
+
+<section class="krank band" id="krankheiten"><div class="wrap">
+  <div class="head"><h2>Nicht nur für EPI: Jede Erkrankung im Verlauf festhalten.</h2>
+  <p>Entstanden ist Pfotenplan für Sunny und seine EPI. Aber aufschreiben, was passiert, hilft bei jeder Erkrankung, die man über Wochen im Blick behalten muss. Ob es besser wird, seht ihr erst, wenn alles an einem Ort steht.</p>
+  <div class="bsp"><span>Hautprobleme und Allergien</span><span>Juckreiz und Ohren</span><span>Gelenke und Lahmen</span><span>Husten</span><span>Magen und Darm</span><span>Epilepsie</span><span>und vieles mehr</span></div></div>
+  <div class="grid">
+    <div class="tile"><b>Symptome in Sekunden</b><p>Kratzen, Hautstelle, Lahmen, Husten, Bauchgrummeln, Unruhe, kein Appetit: Die häufigsten Symptome sind schon da. Antippen, fertig.</p></div>
+    <div class="tile"><b>Stärke und Körperstelle</b><p>Wie stark war es heute, leicht, mittel oder stark? Und wo genau, zum Beispiel Ohr links oder Pfote hinten? Eure eigenen Stellen merkt sich die App.</p></div>
+    <div class="tile"><b>Foto dazu</b><p>Eine gerötete Stelle oder ein Ausschlag lässt sich schwer beschreiben. Macht einfach ein Foto zum Eintrag, dann seht ihr später, wie es vorher aussah.</p></div>
+    <div class="tile"><b>Eigene Symptome</b><p>Fehlt etwas, das ihr beobachten wollt? Legt es in wenigen Tipps selbst an, auf Wunsch mit Stärke und Körperstelle.</p></div>
+    <div class="tile"><b>Verlauf im Blick</b><p>Alle Einträge mit Datum, Stärke und Foto untereinander. So seht ihr, wann es angefangen hat, wie oft es vorkommt und ob ein neues Futter oder Medikament etwas verändert.</p></div>
+    <div class="tile"><b>Für den Tierarzt</b><p>Der Bericht als PDF zählt jedes Symptom und listet alle Einträge mit Datum, Stärke und Körperstelle auf. Futterplan mit Medikamenten, Gewicht und Befinden stehen gleich mit dabei.</p></div>
+  </div>
+  <p class="hint">Pfotenplan stellt keine Diagnosen. Die App hilft euch, genau festzuhalten, was ihr beobachtet, damit ihr es mit eurer Tierärztin oder eurem Tierarzt besprechen könnt.</p>
 </div></section>
 
 <section class="notfall band" id="notfall"><div class="wrap">
