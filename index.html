@@ -162,7 +162,7 @@ footer small{color:#c4bbe0;font-size:14px}
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
       <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
     </form>
-    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>KI-Hilfe für Fotos und Befunde</span><span>Im Notfall alles dabei</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
+    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>Für mehrere Hunde</span><span>KI-Hilfe für Fotos und Befunde</span><span>Im Notfall alles dabei</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
     <a class="meet" href="#geschichte" style="color:inherit;text-decoration:none"><span>Das ist Sunny. Für ihn ist Pfotenplan entstanden.<br><u>Unsere Geschichte</u></span></a>
   </div>
   <div>
@@ -190,7 +190,7 @@ footer small{color:#c4bbe0;font-size:14px}
   <p>Du bezahlst die App ein einziges Mal und sie gehört dir. Keine monatlichen Kosten, keine versteckten Gebühren, alle Funktionen sind dabei.</p></div>
   <div class="grid">
     <div class="tile"><h3>Die App</h3><b class="big">11,99&nbsp;€ einmalig</b>
-      <ul><li>Alle Funktionen: Futter, Enzyme, Verdauung, Gassi, Blutwerte, Bericht und mehr</li><li>Für die ganze Familie</li><li>Kein Abo, keine laufenden Kosten</li></ul></div>
+      <ul><li>Alle Funktionen: Futter, Enzyme, Verdauung, Gassi, Blutwerte, Bericht und mehr</li><li>Für die ganze Familie und mehrere Hunde</li><li>Kein Abo, keine laufenden Kosten</li></ul></div>
     <div class="tile"><h3>KI-Hilfe (freiwillig)</h3><b class="big">Nur wenn du willst</b>
       <ul><li>Nur hierfür fallen Zusatzkosten an</li><li>Als Guthaben zum Nachkaufen, ebenfalls ohne Abo</li><li>Preise nennen wir zum Start</li><li>Alles andere geht auch ohne KI</li></ul></div>
   </div>
@@ -304,9 +304,10 @@ const feats=[
  ["var(--card)","Notfallkarte","Diagnose, Futter, Medikamente und euer Tierarzt auf einer Karte. Schnell gezeigt im Notdienst oder in der Tierklinik, wenn es eilig ist.","07-notfallkarte"],
  ["var(--blue)","Vorrat","Die App rechnet mit, wie lange Futter, Enzyme und Medikamente noch reichen, und zeigt rechtzeitig, wenn etwas knapp wird.","08-vorrat"],
  ["var(--peach)","Anfall-Protokoll","Anfälle mit Uhrzeit, Dauer und Ablauf festhalten, auf Wunsch mit kurzem Video. So seht ihr und euer Tierarzt, wie oft und wie lange sie kommen.","10-anfall-protokoll"],
+ ["var(--lila)","Mehrere Hunde","Ihr habt mehr als einen Hund? Jeder bekommt sein eigenes Profil mit Tagebuch, Futterplan und Werten. Mit einem Tipp wechselt ihr zwischen euren Hunden.",""],
  ["var(--yel)","Familie und Mitteilungen","Alle tragen mit ein und sehen sofort, was erledigt ist. Mitteilungen stellt jede Person selbst ein.","09-familie"]
 ];
-document.getElementById('feats').innerHTML=feats.map(([c,t,d,b])=>{const pdf=b.endsWith('-pdf');return `<article class="tile feat" style="background:${c}"><div class="shot"><picture>${pdf?'':`<source srcset="bilder/app/${b}-dunkel.jpg" media="(prefers-color-scheme: dark)">`}<img src="bilder/app/${b}${pdf?'':'-hell'}.jpg" alt="Bildschirmfoto: ${t}" width="660" height="1434" loading="lazy"></picture></div><h3>${t}</h3><p>${d}</p></article>`}).join('');
+document.getElementById('feats').innerHTML=feats.map(([c,t,d,b])=>{const pdf=b.endsWith('-pdf');return `<article class="tile feat" style="background:${c}">${b?`<div class="shot"><picture>${pdf?'':`<source srcset="bilder/app/${b}-dunkel.jpg" media="(prefers-color-scheme: dark)">`}<img src="bilder/app/${b}${pdf?'':'-hell'}.jpg" alt="Bildschirmfoto: ${t}" width="660" height="1434" loading="lazy"></picture></div>`:''}<h3>${t}</h3><p>${d}</p></article>`}).join('');
 
 const who=[["#b8dcff","A","Erledigt von Anna","Frühstück + Enzym","07:30"],["#bfe8cf","B","Ben: „Übernehme ich“","Abendrunde Gassi, 18–19 Uhr","17:12"],["#ffc2d9","L","Lea: „Kann ich nicht“ · Max übernimmt","Tablette am Nachmittag","15:05"],["#ffe680","?","Noch offen, alle bekommen eine Mitteilung","Abendessen + Enzym, 19 Uhr","19:00"]];
 document.getElementById('who').innerHTML=who.map(([c,i,n,a,z])=>`<div class="row"><span class="dot" style="background:${c}">${i}</span><span>${a}<br><small>${n}</small></span><small>${z}</small></div>`).join('')+'<p class="note" style="text-align:left">Beispielwerte</p>';
