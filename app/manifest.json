@@ -1,0 +1,35 @@
+{
+    "name": "Pfotenplan",
+    "short_name": "Pfotenplan",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#EDE6FF",
+    "theme_color": "#5B3FD3",
+    "description": "Pfotenplan – Tagebuch für deinen Hund",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
