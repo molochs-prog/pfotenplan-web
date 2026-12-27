@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pfotenplan – Tagebuch für Hunde mit EPI (Bauchspeicheldrüsen-Schwäche)</title>
-<meta name="description" content="Pfotenplan ist das Tagebuch für Hunde mit EPI (exokrine Pankreasinsuffizienz, eine Schwäche der Bauchspeicheldrüse) und anderen chronischen Erkrankungen: Futter, Enzyme, Verdauung, Gassi und Blutwerte an einem Ort, für die ganze Familie. Bald für iPhone und iPad.">
+<title>Pfotenplan – Tagebuch für Hunde mit Verdauungsproblemen, Durchfall und EPI</title>
+<meta name="description" content="Pfotenplan ist das kostenlose Tagebuch für Hunde mit Verdauungsproblemen: Durchfall, weicher Kot, empfindlicher Magen, Futterunverträglichkeit oder EPI. Futter, Enzyme, Appetit, Kot und Gewicht an einem Ort, für die ganze Familie. Auch bei Haut, Gelenken, Epilepsie und vielen anderen Krankheiten hilfreich. Bald für iPhone und iPad.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='5' width='36' height='32' rx='9' fill='%23ffc2d9' stroke='%232a2140' stroke-width='2.5'/%3E%3Crect x='2' y='5' width='36' height='9' rx='4' fill='%232a2140'/%3E%3Ccircle cx='20' cy='27' r='5' fill='%232a2140'/%3E%3Ccircle cx='13' cy='20' r='2.6' fill='%232a2140'/%3E%3Ccircle cx='18' cy='18' r='2.6' fill='%232a2140'/%3E%3Ccircle cx='23' cy='18' r='2.6' fill='%232a2140'/%3E%3Ccircle cx='28' cy='20' r='2.6' fill='%232a2140'/%3E%3C/svg%3E">
 <style>
 /* Schriften liegen bei der Seite selbst (SIL Open Font License), nichts wird von Google geladen. */
@@ -32,9 +32,9 @@ a{color:var(--acc)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2.5px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;color:var(--ink);text-decoration:none}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul{display:flex;gap:20px;white-space:nowrap;list-style:none;margin:0;padding:0}
 nav ul a{color:var(--ink);text-decoration:none;font-weight:800;font-size:16px}
-@media(max-width:820px){nav ul{display:none}}
+@media(max-width:1080px){nav ul{display:none}}
 nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 
 /* Kopf */
@@ -44,6 +44,8 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero p.abo{margin-top:14px;display:inline-block;background:#fff;border:2.5px solid var(--line);border-radius:18px;padding:8px 16px;box-shadow:0 3px 0 var(--line);font-size:17px}
+.hero h1{font-size:clamp(26px,8.6vw,56px)}
+@media(min-width:821px){.hero h1{font-size:clamp(34px,4.4vw,56px)}}
 .hero p.lead{font-size:clamp(18px,2vw,21px);margin-top:18px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -81,6 +83,22 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .ki .grid{margin-top:24px}
 .ki .tile b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;margin-bottom:6px}
 .ki .tile p{font-size:16px}
+.verd{background:var(--peach);border-bottom:2.5px solid var(--line)}
+.verd .bsp{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.verd .bsp span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700}
+.vier .shot{aspect-ratio:2/3}
+.grid.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.grid.vier{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid.vier{grid-template-columns:minmax(0,1fr)}}
+.epi{margin-top:26px;background:var(--yel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(20px,3vw,34px)}
+.epi h3{font-size:clamp(25px,3vw,32px);margin-bottom:10px}
+.epi ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:820px){.epi{grid-template-columns:minmax(0,1fr)}}
+.verd .hint{margin-top:18px;font-size:15px}
+.pakete{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.pakete div{border:2px solid var(--line);border-radius:18px;padding:10px 6px;text-align:center;background:var(--yel);display:flex;flex-direction:column}
+.pakete b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}.pakete b:first-child{font-size:32px;line-height:1.1}
+.pakete span{font-size:14px;margin-bottom:6px}
 .krank{background:var(--blue);border-block:2.5px solid var(--line)}
 .krank .grid{margin-top:24px}
 .krank .tile{display:flex;flex-direction:column;gap:6px}
@@ -151,32 +169,64 @@ footer small{color:#c4bbe0;font-size:14px}
   <a class="logo" href="#top">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="32" rx="9" fill="#ffc2d9" stroke="#2a2140" stroke-width="2.5"/><rect x="2" y="5" width="36" height="9" rx="4" fill="#2a2140"/><circle cx="20" cy="27" r="5" fill="#2a2140"/><circle cx="13" cy="20" r="2.6" fill="#2a2140"/><circle cx="18" cy="18" r="2.6" fill="#2a2140"/><circle cx="23" cy="18" r="2.6" fill="#2a2140"/><circle cx="28" cy="20" r="2.6" fill="#2a2140"/></svg>
     Pfotenplan</a>
-  <ul><li><a href="#geschichte">Unsere Geschichte</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#krankheiten">Nicht nur EPI</a></li><li><a href="#notfall">Notfall</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Preis</a></li><li><a href="#familie">Familie</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+  <ul><li><a href="#verdauung">Verdauung</a></li><li><a href="#krankheiten">Andere Krankheiten</a></li><li><a href="#geschichte">Geschichte</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#notfall">Notfall</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Kosten</a></li></ul>
   <a class="pill" href="#top">Warteliste</a>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
   <div>
-    <h1>Der Alltag mit deinem kranken Hund, gemeinsam im Griff.</h1>
-    <p class="lead">Pfotenplan ist Tagebuch und digitale Patientenakte für Hunde mit EPI, einer Schwäche der Bauchspeicheldrüse, und anderen chronischen Erkrankungen. Futter, Enzyme, Medikamente, Verdauung, Gassi, Tierarztbesuche, Befunde, Impfpass und Notfallkarte an einem Ort, auch im Notdienst immer dabei. Die ganze Familie plant mit, und eine freiwillige KI-Hilfe nimmt euch Arbeit ab.</p>
-    <p class="abo"><b>Einmal kaufen für 11,99&nbsp;€, kein Abo.</b> Alle Funktionen gehören dir. <b>Auf der Warteliste bekommst du zum Start den Einführungspreis von 8,99&nbsp;€.</b> Die KI-Hilfe kannst du optional als Guthaben dazukaufen.</p>
+    <h1>Das Tagebuch für Hunde mit Verdauungsproblemen.</h1>
+    <p class="lead">Durchfall, weicher Kot, empfindlicher Magen oder EPI, eine Schwäche der Bauchspeicheldrüse: Pfotenplan hält fest, was euer Hund frisst, wie sein Kot aussieht und ob es besser wird. So findet ihr leichter heraus, was ihm guttut, und könnt es eurem Tierarzt genau zeigen.</p>
+    <p style="margin-top:12px">Auch bei Haut, Gelenken, Epilepsie und <a href="#krankheiten" style="color:inherit">vielen anderen Krankheiten</a> hilft euch die App im Alltag.</p>
+    <p class="abo"><b>Die App ist kostenlos, ohne Abo.</b> Nur wer die KI-Hilfe möchte, kauft ein Paket dazu.</p>
     <form class="wl wltop" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
-      <label for="wl-mail-top">Sag mir Bescheid, sobald die App da ist, und sichere dir den Einführungspreis:</label>
+      <label for="wl-mail-top">Sag mir Bescheid, sobald die App da ist:</label>
       <div class="wlrow"><input id="wl-mail-top" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAGz3LtrfC7zMWwZq" data-language="de" data-size="flexible" data-appearance="interaction-only"></div>
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
       <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
     </form>
-    <div class="facts"><span>Auf Deutsch</span><span>Für die ganze Familie</span><span>Für mehrere Hunde</span><span>Erinnert an Medikamente</span><span>Auch für Haut, Gelenke und mehr</span><span>KI-Hilfe für Fotos und Befunde</span><span>Im Notfall alles dabei</span><span>Daten in Frankfurt</span><span>Einmalkauf, kein Abo</span><span>Alles geht auch ohne KI</span></div>
+    <div class="facts"><span>Kot in Sekunden eintragen</span><span>Futter und Enzyme planen</span><span>Sehen, was hilft</span><span>Bericht für den Tierarzt</span><span>Für die ganze Familie</span><span>Daten in Frankfurt</span></div>
     <a class="meet" href="#geschichte" style="color:inherit;text-decoration:none"><span>Das ist Sunny. Für ihn ist Pfotenplan entstanden.<br><u>Unsere Geschichte</u></span></a>
   </div>
   <div>
     <div class="herovis"><img class="heroimg" src="bilder/sunny-sitzt.jpg" alt="Sunny, ein heller Hund mit orangem Halsband, schaut freundlich in die Kamera" width="900" height="900">
-    <div class="phone shotphone"><picture><source srcset="bilder/app/01-startseite-dunkel.jpg" media="(prefers-color-scheme: dark)"><img src="bilder/app/01-startseite-hell.jpg" width="660" height="1434" alt="Startseite der App: Sunny ist gut drauf, Gassi heute 2,6 km, Futter 2 von 3, Gewicht 18,1 kg"></picture></div></div>
+    <div class="phone shotphone"><picture><source srcset="bilder/app/02-kot-verlauf-dunkel.jpg" media="(prefers-color-scheme: dark)"><img src="bilder/app/02-kot-verlauf-hell.jpg" width="660" height="1434" alt="Kot-Verlauf in der App: Meist gut, 43 von 50 Häufchen waren gut, darunter die Einträge Tag für Tag"></picture></div></div>
     <p class="note">Das ist Sunny. Daneben ein echtes Bildschirmfoto der App mit erfundenen Beispielwerten.</p>
   </div>
 </div></header>
+
+<section class="verd band" id="verdauung"><div class="wrap">
+  <div class="head"><h2>Endlich sehen, was dem Bauch guttut.</h2>
+  <p>Mal ist der Kot fest, dann wieder weich, und keiner weiß, woran es lag. War es das neue Futter, das Leckerli oder zu wenig Enzym? Pfotenplan sammelt alles an einem Ort und stellt es nebeneinander.</p>
+  <div class="bsp"><span>Durchfall und weicher Kot</span><span>EPI</span><span>Futterunverträglichkeit</span><span>Ausschlussdiät</span><span>Empfindlicher Magen</span><span>Erbrechen</span><span>Chronisch entzündeter Darm</span></div></div>
+  <div class="grid vier">
+    <article class="tile feat"><div class="shot"><picture><source srcset="bilder/app/03-fuetterungsplan-dunkel.jpg" media="(prefers-color-scheme: dark)"><img src="bilder/app/03-fuetterungsplan-hell.jpg" alt="Fütterungsplan mit drei Mahlzeiten, Futtermenge, Enzympulver und Zusätzen" width="660" height="1434" loading="lazy"></picture></div><h3>Füttern nach Plan</h3><p>Futter, Enzyme und Zusätze für jede Mahlzeit. Alle sehen, was heute schon im Napf war und was noch fehlt.</p></article>
+    <article class="tile feat"><div class="shot"><picture><source srcset="bilder/app/15-appetit-dunkel.jpg" media="(prefers-color-scheme: dark)"><img src="bilder/app/15-appetit-hell.jpg" alt="Appetit der letzten 7 Tage, je Mahlzeit ein Punkt" width="660" height="1344" loading="lazy"></picture></div><h3>Hat er alles gefressen?</h3><p>Ein Tipp nach der Mahlzeit genügt: alles, zögerlich, Rest übrig oder nichts. Frisst er schlecht, fällt es sofort auf.</p></article>
+    <article class="tile feat"><div class="shot"><picture><source srcset="bilder/app/02-kot-verlauf-dunkel.jpg" media="(prefers-color-scheme: dark)"><img src="bilder/app/02-kot-verlauf-hell.jpg" alt="Kot-Verlauf über 30 Tage" width="660" height="1434" loading="lazy"></picture></div><h3>Kot in Sekunden bewerten</h3><p>Ihr tippt auf das passende von sieben Bildern, von hart bis flüssig. Schleim, Blut oder fettigen Kot könnt ihr dazu ankreuzen, ein Foto geht auch.</p></article>
+    <article class="tile feat"><div class="shot"><picture><source srcset="bilder/app/16-zusammenhaenge-dunkel.jpg" media="(prefers-color-scheme: dark)"><img src="bilder/app/16-zusammenhaenge-hell.jpg" alt="Zusammenhänge: Enzym, Kot und Gewicht vor und nach einer Änderung am Fütterungsplan" width="660" height="1344" loading="lazy"></picture></div><h3>Hat die Änderung geholfen?</h3><p>Neues Futter oder mehr Enzym? Die App vergleicht Kot und Gewicht 7 Tage davor und 7 Tage danach.</p></article>
+  </div>
+  <div class="tile epi"><div><h3>Besonders für Hunde mit EPI</h3>
+    <p>Bei EPI (exokrine Pankreasinsuffizienz) bildet die Bauchspeicheldrüse zu wenige Verdauungsenzyme. Das Futter kommt nicht richtig im Körper an, und jede Mahlzeit braucht Hilfe. Dafür ist Pfotenplan entstanden.</p></div>
+    <ul><li><b>Enzyme bei jeder Mahlzeit:</b> Menge im Plan, mit einem Tipp als gegeben eingetragen.</li><li><b>Vorrat im Blick:</b> Die App rechnet mit, wie lange das Enzympulver noch reicht.</li><li><b>Wichtige Blutwerte im Verlauf:</b> cTLI, Vitamin B12 und Folsäure mit Referenzbereich.</li><li><b>Gewicht bis zum Ziel:</b> Zielgewicht festlegen und sehen, ob euer Hund zunimmt.</li></ul></div>
+  <p class="hint">Die App zeigt, was zeitlich zusammenfällt. Welches Futter und welche Menge passen, entscheidet ihr mit eurer Tierärztin oder eurem Tierarzt.</p>
+</div></section>
+
+<section class="krank band" id="krankheiten"><div class="wrap">
+  <div class="head"><h2>Auch bei vielen anderen Krankheiten eine Hilfe.</h2>
+  <p>Der Schwerpunkt liegt auf der Verdauung. Aber aufschreiben, was passiert, hilft bei jeder Krankheit, die man über Wochen im Blick behalten muss. Ob es besser wird, seht ihr erst, wenn alles an einem Ort steht.</p>
+  <div class="bsp"><span>Hautprobleme und Allergien</span><span>Juckreiz und Ohren</span><span>Gelenke und Lahmen</span><span>Husten</span><span>Epilepsie und Anfälle</span><span>und vieles mehr</span></div></div>
+  <div class="grid">
+    <div class="tile"><b>Symptome in Sekunden</b><p>Kratzen, Hautstelle, Lahmen, Husten, Bauchgrummeln, Unruhe, kein Appetit: Die häufigsten Symptome sind schon da. Antippen, fertig.</p></div>
+    <div class="tile"><b>Stärke und Körperstelle</b><p>Wie stark war es heute, leicht, mittel oder stark? Und wo genau, zum Beispiel Ohr links oder Pfote hinten? Eure eigenen Stellen merkt sich die App.</p></div>
+    <div class="tile"><b>Foto dazu</b><p>Eine gerötete Stelle oder ein Ausschlag lässt sich schwer beschreiben. Macht einfach ein Foto zum Eintrag, dann seht ihr später, wie es vorher aussah.</p></div>
+    <div class="tile"><b>Eigene Symptome</b><p>Fehlt etwas, das ihr beobachten wollt? Legt es in wenigen Tipps selbst an, auf Wunsch mit Stärke und Körperstelle.</p></div>
+    <div class="tile"><b>Verlauf im Blick</b><p>Alle Einträge mit Datum, Stärke und Foto untereinander. So seht ihr, wann es angefangen hat, wie oft es vorkommt und ob ein neues Futter oder Medikament etwas verändert.</p></div>
+    <div class="tile"><b>Für den Tierarzt</b><p>Der Bericht als PDF zählt jedes Symptom und listet alle Einträge mit Datum, Stärke und Körperstelle auf. Futterplan, Medikamente mit Zeitraum und gegebenen Gaben, Gewicht und Befinden stehen gleich mit dabei.</p></div>
+  </div>
+  <p class="hint">Pfotenplan stellt keine Diagnosen. Die App hilft euch, genau festzuhalten, was ihr beobachtet, damit ihr es mit eurer Tierärztin oder eurem Tierarzt besprechen könnt.</p>
+</div></section>
 
 <section class="story band" id="geschichte"><div class="wrap">
   <div class="photo"><img src="bilder/sunny-sofa.jpg" alt="Sunny, ein heller Hund mit orangem Halsband, sitzt im Wohnzimmer und schaut in die Kamera" width="600" height="600"></div>
@@ -191,38 +241,11 @@ footer small{color:#c4bbe0;font-size:14px}
   <div class="gal"><img src="bilder/sunny-garten.jpg" alt="Sunny im Garten" width="600" height="600" loading="lazy"><img src="bilder/sunny-mit-freund.jpg" alt="Sunny mit einem schwarzen Hundefreund" width="600" height="600" loading="lazy"><img src="bilder/sunny-sitzt.jpg" alt="Sunny sitzt im Wohnzimmer" width="600" height="600" loading="lazy"></div>
 </div></section>
 
-<section class="preis band" id="preis"><div class="wrap">
-  <div class="head"><h2>Einmal kaufen. Kein Abo.</h2>
-  <p>Du bezahlst die App ein einziges Mal und sie gehört dir. Keine monatlichen Kosten, keine versteckten Gebühren, alle Funktionen sind dabei.</p></div>
-  <div class="grid">
-    <div class="tile"><h3>Die App</h3><b class="big">11,99&nbsp;€ einmalig</b>
-      <ul><li>Alle Funktionen: Futter, Enzyme, Medikamente, Verdauung, Gassi, Blutwerte, Tierarztbesuche, Impfpass, Bericht und mehr</li><li>Einmal kaufen, die ganze Familie nutzt mit, für mehrere Hunde</li><li>Kein Abo, keine laufenden Kosten</li></ul></div>
-    <div class="tile"><h3>KI-Hilfe (freiwillig)</h3><b class="big">Nur wenn du willst</b>
-      <ul><li>Nur hierfür fallen Zusatzkosten an</li><li>Als Guthaben zum Nachkaufen, ebenfalls ohne Abo</li><li>Preise nennen wir zum Start</li><li>Alles andere geht auch ohne KI</li></ul></div>
-  </div>
-  <p class="wlhint"><b>Tipp:</b> Wer sich jetzt auf die <a href="#top" style="color:inherit">Warteliste</a> setzt, bekommt die App zum Start für 8,99&nbsp;€ statt 11,99&nbsp;€.</p>
-</div></section>
-
 <section class="band" id="funktionen"><div class="wrap">
-  <div class="head"><h2>Alles, was der Hund braucht, auf einen Blick.</h2>
+  <div class="head"><h2>Und alles andere rund um euren Hund.</h2>
   <p>Kein Zettel am Kühlschrank, kein „Hast du ihm schon die Enzyme gegeben?“ mehr. Jede Funktion ist mit wenigen Tipps erledigt.</p></div>
   <div class="grid" id="feats"></div>
   <p class="note" style="text-align:left">Alle Bildschirmfotos zeigen erfundene Beispieldaten, keine echten Familiendaten.</p>
-</div></section>
-
-<section class="krank band" id="krankheiten"><div class="wrap">
-  <div class="head"><h2>Nicht nur für EPI: Jede Erkrankung im Verlauf festhalten.</h2>
-  <p>Entstanden ist Pfotenplan für Sunny und seine EPI. Aber aufschreiben, was passiert, hilft bei jeder Erkrankung, die man über Wochen im Blick behalten muss. Ob es besser wird, seht ihr erst, wenn alles an einem Ort steht.</p>
-  <div class="bsp"><span>Hautprobleme und Allergien</span><span>Juckreiz und Ohren</span><span>Gelenke und Lahmen</span><span>Husten</span><span>Magen und Darm</span><span>Epilepsie</span><span>und vieles mehr</span></div></div>
-  <div class="grid">
-    <div class="tile"><b>Symptome in Sekunden</b><p>Kratzen, Hautstelle, Lahmen, Husten, Bauchgrummeln, Unruhe, kein Appetit: Die häufigsten Symptome sind schon da. Antippen, fertig.</p></div>
-    <div class="tile"><b>Stärke und Körperstelle</b><p>Wie stark war es heute, leicht, mittel oder stark? Und wo genau, zum Beispiel Ohr links oder Pfote hinten? Eure eigenen Stellen merkt sich die App.</p></div>
-    <div class="tile"><b>Foto dazu</b><p>Eine gerötete Stelle oder ein Ausschlag lässt sich schwer beschreiben. Macht einfach ein Foto zum Eintrag, dann seht ihr später, wie es vorher aussah.</p></div>
-    <div class="tile"><b>Eigene Symptome</b><p>Fehlt etwas, das ihr beobachten wollt? Legt es in wenigen Tipps selbst an, auf Wunsch mit Stärke und Körperstelle.</p></div>
-    <div class="tile"><b>Verlauf im Blick</b><p>Alle Einträge mit Datum, Stärke und Foto untereinander. So seht ihr, wann es angefangen hat, wie oft es vorkommt und ob ein neues Futter oder Medikament etwas verändert.</p></div>
-    <div class="tile"><b>Für den Tierarzt</b><p>Der Bericht als PDF zählt jedes Symptom und listet alle Einträge mit Datum, Stärke und Körperstelle auf. Futterplan, Medikamente mit Zeitraum und gegebenen Gaben, Gewicht und Befinden stehen gleich mit dabei.</p></div>
-  </div>
-  <p class="hint">Pfotenplan stellt keine Diagnosen. Die App hilft euch, genau festzuhalten, was ihr beobachtet, damit ihr es mit eurer Tierärztin oder eurem Tierarzt besprechen könnt.</p>
 </div></section>
 
 <section class="notfall band" id="notfall"><div class="wrap">
@@ -242,13 +265,13 @@ footer small{color:#c4bbe0;font-size:14px}
 <section class="ki band" id="ki"><div class="wrap">
   <div class="head"><h2>Mit KI-Hilfe schneller erledigt und besser verstanden.</h2>
   <p>Fotografieren statt abtippen, fragen statt suchen. Die KI-Hilfe ist ein freiwilliges Extra, fragt vorher um Erlaubnis und ersetzt keinen Tierarzt.</p>
-  <p><b>Die App selbst kaufst du einmal für 11,99&nbsp;€ und nutzt alle Funktionen ohne Abo.</b> Nur wer die KI-Hilfe möchte, kauft sie optional als Guthaben dazu, ebenfalls ohne Abo. Die Preise dafür nennen wir zum Start. Alles geht auch ohne KI.</p></div>
+  <p><b>Die App selbst ist kostenlos.</b> Für die KI-Hilfe gibt es Pakete ab 2,99&nbsp;€, ohne Abo. Alles geht auch ohne KI.</p></div>
   <div class="grid">
+    <div class="tile"><b>Kot-Foto einschätzen</b><p>Ein Foto genügt: Die KI beschreibt Konsistenz, Farbe und Auffälligkeiten wie Schleim oder Blut. Auch Erbrochenes geht. Zwei Fotos vergleicht sie, ob es besser oder schlechter geworden ist.</p></div>
+    <div class="tile"><b>Frag Pfotenplan</b><p>„Wie war die Verdauung seit dem Futterwechsel?“ Die KI antwortet anhand eurer eigenen Einträge.</p></div>
     <div class="tile"><b>Befund abfotografieren</b><p>Laborbefund als Foto oder PDF hinzufügen, die KI liest die Blutwerte aus. Ihr prüft kurz und speichert, statt jede Zahl abzutippen.</p></div>
     <div class="tile"><b>Impfpass und Unterlagen einlesen</b><p>Impfpass Seite für Seite fotografieren oder Befund und Rechnung einscannen. Die KI erkennt, was es ist, und trägt Impfungen oder Blutwerte für euch ein.</p></div>
     <div class="tile"><b>Blutwerte verstehen</b><p>Was bedeutet dieser Wert für euren Hund? Die KI erklärt ihn in einfachen Worten, passend zum Referenzbereich.</p></div>
-    <div class="tile"><b>Kot-Foto einschätzen</b><p>Ein Foto genügt: Die KI beschreibt Konsistenz, Farbe und Auffälligkeiten wie Schleim oder Blut. Auch Erbrochenes geht. Zwei Fotos vergleicht sie, ob es besser oder schlechter geworden ist.</p></div>
-    <div class="tile"><b>Frag Pfotenplan</b><p>„Wie war die Verdauung seit dem Futterwechsel?“ Die KI antwortet anhand eurer eigenen Einträge.</p></div>
     <div class="tile"><b>Wochenrückblick</b><p>Die Woche in ein paar Sätzen: Was lief gut, was war auffällig? Praktisch vor dem Tierarztbesuch.</p></div>
   </div>
 </div></section>
@@ -265,9 +288,22 @@ footer small{color:#c4bbe0;font-size:14px}
       <li><b>Jeder stellt selbst ein,</b> welche Mitteilungen er haben möchte, und hat seine eigene Farbe.</li>
     </ul>
     <p style="margin-top:14px">So weiß jeder, ob das Abendessen schon raus ist, auch wenn gerade niemand zu Hause ist.</p>
-    <div class="tile" style="margin-top:22px;background:#fff3d9;color:#2a2140"><b style="display:block;font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;margin-bottom:6px">Einmal kaufen, die ganze Familie macht mit.</b><p style="font-size:16px">Eine Person kauft Pfotenplan. Alle, die ihr per QR-Code oder Link in euren Haushalt einladet, nutzen die App mit allen Funktionen, ohne sie noch einmal zu kaufen. Auch das KI-Guthaben gilt für den ganzen Haushalt.</p></div>
+    <div class="tile" style="margin-top:22px;background:#fff3d9;color:#2a2140"><b style="display:block;font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;margin-bottom:6px">Kostenlos für die ganze Familie.</b><p style="font-size:16px">Ladet alle per QR-Code oder Link in euren Haushalt ein, bis zu sechs Personen. Jeder nutzt die App mit allen Funktionen. Auch ein KI-Paket gilt für alle zusammen.</p></div>
   </div>
   <div class="who" id="who"></div>
+</div></section>
+
+<section class="preis band" id="preis"><div class="wrap">
+  <div class="head"><h2>Die App ist kostenlos.</h2>
+  <p>Alle Funktionen sind dabei, für die ganze Familie und für mehrere Hunde. Kein Abo und keine Werbung. Nur die KI-Hilfe kostet etwas, wenn ihr sie nutzen möchtet.</p></div>
+  <div class="grid">
+    <div class="tile"><h3>Die App</h3><b class="big">0&nbsp;€</b>
+      <ul><li>Futter, Enzyme, Appetit, Kot und Gewicht</li><li>Medikamente, Blutwerte, Tierarztbesuche, Impfpass und Bericht</li><li>Gassi, Aufgaben und Mitteilungen für die Familie</li></ul></div>
+    <div class="tile"><h3>KI-Hilfe (freiwillig)</h3>
+      <div class="pakete"><div><b>30</b><span>Anfragen</span><b>2,99&nbsp;€</b></div><div><b>90</b><span>Anfragen</span><b>6,99&nbsp;€</b></div><div><b>200</b><span>Anfragen</span><b>12,99&nbsp;€</b></div></div>
+      <ul><li>Eine Frage, ein Foto oder ein Befund ist je eine Anfrage</li><li>Ein Paket gilt für euren ganzen Haushalt und verfällt nicht</li><li>Einmal bezahlen, kein Abo</li></ul></div>
+  </div>
+  <p class="wlhint"><b>Ein Leckerli für Sunny:</b> Wenn euch die App hilft, könnt ihr in der App freiwillig ein kleines Dankeschön dalassen. Es schaltet nichts frei, freut uns aber sehr.</p>
 </div></section>
 
 <section class="safe band" id="datenschutz"><div class="wrap">
@@ -286,10 +322,9 @@ footer small{color:#c4bbe0;font-size:14px}
     <div>
       <h2>Bald für iPhone und iPad.</h2>
       <p style="margin-top:14px">Pfotenplan wird gerade mit echten Familien getestet. Android folgt später.</p>
-      <p style="margin-top:10px"><b>Einmal kaufen für 11,99&nbsp;€, kein Abo.</b> Die KI-Hilfe gibt es optional als Guthaben zum Dazukaufen.</p>
-      <p style="margin-top:10px"><b>Einführungspreis für die Warteliste: 8,99&nbsp;€ statt 11,99&nbsp;€.</b> Trag dich ein, zum Start schicken wir dir den günstigeren Preis per E-Mail.</p>
+      <p style="margin-top:10px"><b>Die App ist kostenlos, ohne Abo.</b> KI-Hilfe gibt es auf Wunsch als Paket dazu.</p>
       <form class="wl" method="POST" action="https://68c4e4e3.sibforms.com/serve/MUIFADpkllA_H6jCAe6-Lrd-O-AkOE9bNP5ep_uxHTmW4CHdYqtXumqD4gF52T5DbSwetFpr-44pyrvBzwjgCoJ7002WbPXXNYKZqrRZTaPJHYLMhViCcpgByZIokbIOatH77Fj4ytb4E8uLJBCxiHdiTaeFk8A3av6JFF9bh-_o2eAzJYd5d0IUN1JNvE0jt2Qhi1fnSmg1A01LEQ==">
-        <label for="wl-mail">Sag mir Bescheid, wenn die App da ist, und sichere dir den Einführungspreis:</label>
+        <label for="wl-mail">Sag mir Bescheid, wenn die App da ist:</label>
         <div class="wlrow"><input id="wl-mail" type="email" name="EMAIL" required autocomplete="email" placeholder="deine@e-mail.de"><button class="pill" type="submit">Benachrichtigen</button></div>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGz3LtrfC7zMWwZq" data-language="de" data-size="flexible" data-appearance="interaction-only"></div>
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
@@ -320,12 +355,10 @@ footer small{color:#c4bbe0;font-size:14px}
 <script>
 {
 const feats=[
- ["var(--yel)","Fütterungsplan","Mahlzeiten mit Enzym und Zusätzen planen. Die Startseite zeigt, was heute noch aussteht.","03-fuetterungsplan"],
+ ["var(--pink)","Tierarzt-Bericht","Kot, Futter, Appetit, Gewicht und Medikamente der letzten Wochen auf einen Blick als PDF, zum Mitnehmen oder Verschicken an die Praxis.","06-tierarzt-bericht-pdf"],
  ["var(--pink)","Medikament auf Zeit","Hustensaft oder Antibiotikum für ein paar Tage: Menge, Tageszeiten und Dauer eintragen, die App erinnert euch. Mit einem Tipp abhaken, nach dem letzten Tag verschwindet es von selbst.","14-medikamente"],
- ["var(--peach)","Tagebuch Verdauung","Kot und Befinden in Sekunden eintragen, auf Wunsch mit Foto. Verläufe zeigen, was sich ändert.","02-kot-verlauf"],
- ["var(--lila)","Blutwerte","Laborbefund fotografieren, die Werte werden ausgelesen und mit Referenzbereich erklärt. Eintippen geht natürlich auch.","04-blutwerte"],
+ ["var(--lila)","Blutwerte","Werte eintragen und im Verlauf mit Referenzbereich sehen. Mit der KI-Hilfe genügt ein Foto vom Laborbefund.","04-blutwerte"],
  ["var(--blue)","Gassi mit GPS","Runde mit einem Tipp starten, Weg, Strecke und Wetter werden festgehalten, Ereignisse unterwegs direkt markiert.","05-gassi-karte"],
- ["var(--pink)","Tierarzt-Bericht","Die letzten Wochen auf einen Blick als PDF, zum Mitnehmen oder Verschicken an die Praxis.","06-tierarzt-bericht-pdf"],
  ["var(--card)","Notfallkarte","Diagnose, Futter, Medikamente und euer Tierarzt auf einer Karte. Schnell gezeigt im Notdienst oder in der Tierklinik, wenn es eilig ist.","07-notfallkarte"],
  ["var(--lila)","Besuche und Befunde","Jeder Tierarztbesuch auf einem Zeitstrahl, der nächste Termin ganz oben. Befunde und Rechnungen einscannen und beim Besuch ablegen, Laborwerte landen direkt bei den Blutwerten.","12-besuche-zeitstrahl"],
  ["var(--yel)","Impfpass","Alle Impfungen auf einen Blick, mit Hinweis, wann die nächste fällig ist. Impfpass Seite für Seite abfotografieren oder von Hand eintragen.","11-impfpass"],
