@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wuvelino – Tagebuch für Hunde mit Verdauungsproblemen, Durchfall und EPI</title>
-<meta name="description" content="Wuvelino ist das Tagebuch für Hunde mit Verdauungsproblemen: Durchfall, weicher Kot, empfindlicher Magen, Futterunverträglichkeit oder EPI. Futter, Enzyme, Appetit, Kot und Gewicht an einem Ort. Für einen Hund und eine Person kostenlos. Auch bei Haut, Gelenken, Epilepsie und vielen anderen Krankheiten hilfreich. Bald für iPhone und iPad.">
+<meta name="description" content="Wuvelino ist das Tagebuch für Hunde mit Verdauungsproblemen: Durchfall, weicher Kot, empfindlicher Magen, Futterunverträglichkeit oder EPI. Futter, Enzyme, Appetit, Kot und Gewicht an einem Ort. Für einen Hund und eine Person kostenlos. Auch bei Haut, Gelenken, Epilepsie und vielen anderen Krankheiten hilfreich. Bald für iPhone und iPad, auch bequem am Computer im Browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='5' width='36' height='32' rx='9' fill='%23ffc2d9' stroke='%232a2140' stroke-width='2.5'/%3E%3Crect x='2' y='5' width='36' height='9' rx='4' fill='%232a2140'/%3E%3Ccircle cx='20' cy='27' r='5' fill='%232a2140'/%3E%3Ccircle cx='13' cy='20' r='2.6' fill='%232a2140'/%3E%3Ccircle cx='18' cy='18' r='2.6' fill='%232a2140'/%3E%3Ccircle cx='23' cy='18' r='2.6' fill='%232a2140'/%3E%3Ccircle cx='28' cy='20' r='2.6' fill='%232a2140'/%3E%3C/svg%3E">
 <style>
 /* Schriften liegen bei der Seite selbst (SIL Open Font License), nichts wird von Google geladen. */
@@ -34,7 +34,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 .logo{display:flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;color:var(--ink);text-decoration:none}
 nav ul{display:flex;gap:20px;white-space:nowrap;list-style:none;margin:0;padding:0}
 nav ul a{color:var(--ink);text-decoration:none;font-weight:800;font-size:16px}
-@media(max-width:1080px){nav ul{display:none}}
+@media(max-width:1140px){nav ul{display:none}}
 nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 
 /* Kopf */
@@ -67,6 +67,16 @@ nav .pill{min-height:44px;padding:6px 18px;font-size:16px}
 .shotphone img{width:100%;height:auto;display:block;border-radius:36px}
 .feat p{font-size:16px}
 
+/* Am Computer */
+.comp{background:var(--lila);border-bottom:2.5px solid var(--line)}
+.comp .laptop{max-width:980px;margin:0 auto}
+.comp .schirm{background:var(--deep);border:2.5px solid var(--line);border-radius:26px 26px 0 0;padding:clamp(6px,1.2vw,14px) clamp(6px,1.2vw,14px) 0;margin:0 5%}
+.comp .schirm img{width:100%;height:auto;display:block;border-radius:14px 14px 0 0}
+.comp .boden{height:clamp(14px,2vw,22px);background:var(--card);border:2.5px solid var(--line);border-radius:6px 6px 22px 22px;box-shadow:0 5px 0 var(--line)}
+.comp .grid{margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.comp .tile b{display:block;font-family:Fredoka,sans-serif;font-size:21px;font-weight:600;margin-bottom:6px}
+.comp .tile p{font-size:16px}
+.comp .hint{margin-top:22px;font-size:15px}
 /* Preis */
 .preis{background:var(--peach);border-block:2.5px solid var(--line)}
 .preis .grid{margin-top:8px}
@@ -169,7 +179,7 @@ footer small{color:#c4bbe0;font-size:14px}
   <a class="logo" href="#top">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="5" width="36" height="32" rx="9" fill="#ffc2d9" stroke="#2a2140" stroke-width="2.5"/><rect x="2" y="5" width="36" height="9" rx="4" fill="#2a2140"/><circle cx="20" cy="27" r="5" fill="#2a2140"/><circle cx="13" cy="20" r="2.6" fill="#2a2140"/><circle cx="18" cy="18" r="2.6" fill="#2a2140"/><circle cx="23" cy="18" r="2.6" fill="#2a2140"/><circle cx="28" cy="20" r="2.6" fill="#2a2140"/></svg>
     Wuvelino</a>
-  <ul><li><a href="#verdauung">Verdauung</a></li><li><a href="#krankheiten">Andere Krankheiten</a></li><li><a href="#geschichte">Geschichte</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#notfall">Notfall</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Kosten</a></li></ul>
+  <ul><li><a href="#verdauung">Verdauung</a></li><li><a href="#computer">Am Computer</a></li><li><a href="#krankheiten">Krankheiten</a></li><li><a href="#geschichte">Geschichte</a></li><li><a href="#funktionen">Funktionen</a></li><li><a href="#notfall">Notfall</a></li><li><a href="#ki">KI-Hilfe</a></li><li><a href="#preis">Kosten</a></li></ul>
   <a class="pill" href="#top">Warteliste</a>
 </div></nav>
 
@@ -187,7 +197,7 @@ footer small{color:#c4bbe0;font-size:14px}
       <input type="hidden" name="locale" value="de"><input type="hidden" name="html_type" value="simple">
       <p class="small">Du bekommst gleich eine E-Mail mit einem Bestätigungslink (bitte auch im Spam-Ordner nachsehen). Erst nach dem Klick darauf bist du eingetragen. Wir schreiben dir nur zum Start der App, Abmelden geht jederzeit. Mehr dazu in der <a href="datenschutz.html#warteliste" style="color:inherit">Datenschutzerklärung</a>.</p>
     </form>
-    <div class="facts"><span>Kot in Sekunden eintragen</span><span>Futter und Enzyme planen</span><span>Sehen, was hilft</span><span>Bericht für den Tierarzt</span><span>Für die ganze Familie</span><span>Daten in Frankfurt</span></div>
+    <div class="facts"><span>Kot in Sekunden eintragen</span><span>Futter und Enzyme planen</span><span>Sehen, was hilft</span><span>Bericht für den Tierarzt</span><span>Für die ganze Familie</span><span>Am Handy und am Computer</span><span>Daten in Frankfurt</span></div>
     <a class="meet" href="#geschichte" style="color:inherit;text-decoration:none"><span>Das ist Sunny. Für ihn ist Wuvelino entstanden.<br><u>Unsere Geschichte</u></span></a>
   </div>
   <div>
@@ -211,6 +221,19 @@ footer small{color:#c4bbe0;font-size:14px}
     <p>Bei EPI (exokrine Pankreasinsuffizienz) bildet die Bauchspeicheldrüse zu wenige Verdauungsenzyme. Das Futter kommt nicht richtig im Körper an, und jede Mahlzeit braucht Hilfe. Dafür ist Wuvelino entstanden.</p></div>
     <ul><li><b>Enzyme bei jeder Mahlzeit:</b> Menge im Plan, mit einem Tipp als gegeben eingetragen.</li><li><b>Vorrat im Blick:</b> Die App rechnet mit, wie lange das Enzympulver noch reicht.</li><li><b>Wichtige Blutwerte im Verlauf:</b> cTLI, Vitamin B12 und Folsäure mit Referenzbereich.</li><li><b>Gewicht bis zum Ziel:</b> Zielgewicht festlegen und sehen, ob euer Hund zunimmt.</li></ul></div>
   <p class="hint">Die App zeigt, was zeitlich zusammenfällt. Welches Futter und welche Menge passen, entscheidet ihr mit eurer Tierärztin oder eurem Tierarzt.</p>
+</div></section>
+
+<section class="comp band" id="computer"><div class="wrap">
+  <div class="head"><h2>Auch bequem am Computer.</h2>
+  <p>Unterwegs tippt ihr schnell am Handy, zu Hause setzt ihr euch in Ruhe an den großen Bildschirm. Wuvelino läuft auch im Browser, mit denselben Einträgen wie auf dem Handy. Ihr müsst nichts installieren.</p></div>
+  <div class="laptop"><div class="schirm"><picture><source srcset="bilder/app/17-computer-dunkel.jpg" media="(prefers-color-scheme: dark)"><img src="bilder/app/17-computer-hell.jpg" width="1600" height="1000" loading="lazy" alt="Wuvelino im Browser am Computer: links das Menü, in der Mitte der Tag von Sunny, rechts alle Einträge von heute"></picture></div><div class="boden"></div></div>
+  <div class="grid">
+    <div class="tile"><b>Nachschauen</b><p>Tagebuch, Gewicht, Blutwerte und Befunde groß auf dem Bildschirm. Praktisch, wenn ihr einen Tierarztbesuch vorbereitet.</p></div>
+    <div class="tile"><b>Eintragen</b><p>Mahlzeiten, Kot, Gewicht, Symptome, Medikamente oder Notizen mit Maus und Tastatur. Kurz darauf steht alles auch auf dem Handy.</p></div>
+    <div class="tile"><b>Nachtragen</b><p>Gestern nichts aufgeschrieben? Wählt einfach Tag und Uhrzeit und tragt es in Ruhe nach.</p></div>
+    <div class="tile"><b>Hochladen</b><p>Fotos, Anfall-Videos und Befunde als PDF, die schon auf dem Computer liegen, kommen direkt zum passenden Eintrag.</p></div>
+  </div>
+  <p class="hint">Angemeldet seid ihr schnell: QR-Code am Bildschirm mit der App scannen und bestätigen. Gassirunden zeichnet ihr am Handy auf, am Computer könnt ihr sie ansehen. Erinnerungen kommen aufs Handy.</p>
 </div></section>
 
 <section class="krank band" id="krankheiten"><div class="wrap">
