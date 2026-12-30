@@ -48,6 +48,25 @@
 </head>
 <body>
   <!--
+    Eine Datei, die irgendwo auf der Seite landet, darf der Browser nie selbst
+    öffnen: Die App wäre dann weg. Gilt ab dem ersten Moment und auf jeder
+    Seite; wo etwas abgelegt werden darf, regelt lib/core/ablegen.dart.
+  -->
+  <script>
+    (function () {
+      function halt(e) {
+        var d = e.dataTransfer, t = d ? Array.from(d.types) : [];
+        if (t.includes('text/plain') && !t.includes('Files') &&
+            !t.includes('text/uri-list')) return;
+        e.preventDefault();
+        if (d && e.type !== 'drop') d.dropEffect = 'none';
+      }
+      ['dragenter', 'dragover', 'drop'].forEach(function (n) {
+        window.addEventListener(n, halt, true);
+      });
+    })();
+  </script>
+  <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
     or to give the user feedback during the initialization process.
