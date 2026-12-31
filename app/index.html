@@ -74,6 +74,30 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <!--
+    Der Browser darf Dateien zehn Minuten aufheben. Darum zuerst fragen,
+    welcher Stand veröffentlicht ist (stand.json, legt
+    scripts/web-veroeffentlichen.sh an), und die App mit dieser Kennung laden:
+    Ein neuer Stand hat neue Adressen. Klappt das nicht, wie bisher ohne.
+  -->
+  <script>
+    (function () {
+      var los = false;
+      function laden(stand) {
+        if (los) return;
+        los = true;
+        window.wuvelinoStand = stand || '';
+        var s = document.createElement('script');
+        s.src = 'flutter_bootstrap.js' +
+            (stand ? '?v=' + encodeURIComponent(stand) : '');
+        document.body.appendChild(s);
+      }
+      setTimeout(laden, 4000);
+      fetch('stand.json?' + Date.now(), { cache: 'no-store' })
+        .then(function (a) { return a.ok ? a.json() : {}; })
+        .then(function (d) { laden(d.stand); })
+        .catch(function () { laden(); });
+    })();
+  </script>
 </body>
 </html>
