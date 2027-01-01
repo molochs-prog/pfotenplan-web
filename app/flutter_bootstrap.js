@@ -56,6 +56,6 @@ if (window.wuvelinoStand) {
 _flutter.loader.load({
   config: { fontFallbackBaseUrl: "ersatzschriften/" },
   serviceWorkerSettings: {
-    serviceWorkerVersion: "158298423" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
+    serviceWorkerVersion: "2582388827" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */,
   },
 });
